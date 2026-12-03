@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <title>🎂 Chúc Mừng Sinh Nhật - Thu Trang 🎂</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="css/css01.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,600&family=Dancing+Script:wght@500;700&family=Great+Vibes&family=Lora:ital,wght@0,400;0,500;1,400&family=Quicksand:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <!-- Particles Background -->
+    <canvas id="particles"></canvas>
+
+    <!-- Floating Hearts -->
+    <div id="hearts-container"></div>
+
+    <!-- Floating Balloons -->
+    <div id="balloons">
+        <div class="balloon" style="--delay: 0s; --x: 10%; --color: #ff6b6b;"></div>
+        <div class="balloon" style="--delay: 1.5s; --x: 25%; --color: #feca57;"></div>
+        <div class="balloon" style="--delay: 3s; --x: 40%; --color: #48dbfb;"></div>
+        <div class="balloon" style="--delay: 0.8s; --x: 55%; --color: #ff9ff3;"></div>
+        <div class="balloon" style="--delay: 2.2s; --x: 70%; --color: #54a0ff;"></div>
+        <div class="balloon" style="--delay: 4s; --x: 85%; --color: #5f27cd;"></div>
+        <div class="balloon" style="--delay: 1s; --x: 15%; --color: #ff6348;"></div>
+        <div class="balloon" style="--delay: 3.5s; --x: 90%; --color: #2ed573;"></div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-wrapper">
+        <!-- Hero Section -->
+        <section class="hero-section">
+            <div class="hero-content">
+                <div class="cake-emoji">🎂</div>
+                <h1 class="hero-title">
+                    <span class="line1">Chúc Mừng Sinh Nhật</span>
+                    <span class="line2">Thu Trang</span>
+                </h1>
+                <div class="sparkle-divider">
+                    <span>✦</span><span>❋</span><span>✦</span>
+                </div>
+                <p class="hero-subtitle">Một ngày thật đặc biệt của Thu Trang</p>
+                <button class="open-card-btn" onclick="openCard()">
+                    <span class="btn-icon">💌</span>
+                    <span class="btn-text">Mở Thiệp Chúc</span>
+                    <span class="btn-sparkle">✨</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- Card Section (Hidden initially) -->
+        <section class="card-section" id="cardSection">
+            <!-- Greeting Card / Love Letter -->
+            <div class="greeting-card" id="greetingCard">
+                <div class="card-inner">
+                    <!-- Card Front: Luxury Envelope -->
+                    <div class="card-front" role="button" tabindex="0" aria-label="Bấm để mở thư sinh nhật" onclick="flipToLetter()">
+                        <div class="envelope-flap"></div>
+                        <div class="envelope-border"></div>
+                        <div class="card-front-content">
+                            <div class="envelope-label">Thư Gửi Thu Trang</div>
+                            <h2 class="envelope-recipient">Thu Trang</h2>
+                            <div class="wax-seal" aria-hidden="true">
+                                <span class="wax-seal-inner">💌</span>
+                            </div>
+                            <p class="envelope-cta">✨ Chạm để mở bức thư ✨</p>
+                        </div>
+                    </div>
+
+                    <!-- Card Back: Elegant Letter Paper -->
+                    <div class="card-back">
+                        <div class="letter-paper">
+                            <div class="letter-frame"></div>
+
+                            <!-- Postage Stamp & Flip Back Button -->
+                            <div class="letter-top-bar">
+                                <button type="button" class="flip-back-btn" onclick="flipToEnvelope(event)" title="Xem lại phong bì">
+                                    ↩ Phong bì
+                                </button>
+                                <div class="postage-stamp" aria-hidden="true">
+                                    <span class="stamp-emoji">🌸</span>
+                                    <span class="stamp-text">HPBD</span>
+                                </div>
+                            </div>
+
+                            <div class="card-back-content">
+                                <div class="wish-header">
+                                    <div class="letter-occasion">Ngày Sinh Nhật Của Thu Trang</div>
+                                    <h3>Gửi Thu Trang,</h3>
+                                    <div class="letter-divider">
+                                        <span></span>
+                                    </div>
+                                </div>
+
+                                <div class="wish-body" id="wishBody">
+                                    <div class="wish-text-wrap">
+                                        <p class="wish-text" id="wishText"></p>
+                                    </div>
+                                </div>
+
+                                <div class="wish-footer">
+                                    <div class="signature-block">
+                                        <span class="signature-name">Vũ Đức Quân 💕</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- More Wishes Section -->
+            <div class="wishes-gallery" id="wishesGallery">
+                <h2 class="section-title">
+                    <span>✨</span> Những Lời Chúc Dành Cho Cậu <span>✨</span>
+                </h2>
+                <div class="wishes-grid">
+                    <div class="wish-card theme-rose" style="--card-delay: 0.15s">
+                        <div class="wish-card-top">
+                            <div class="wish-card-badge" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" fill="currentColor" fill-opacity="0.22"/>
+                                </svg>
+                            </div>
+                        </div>
+                        <h3 class="wish-card-title">Sinh</h3>
+                        <p>Chúc cậu có tuổi mới luôn vui vẻ, bình an và hạnh phúc. Mỗi ngày trôi qua là một ngày vui vẻ với cậu!</p>
+                    </div>
+
+                    <div class="wish-card theme-gold" style="--card-delay: 0.3s">
+                        <div class="wish-card-top">
+                            <div class="wish-card-badge" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                    <circle cx="12" cy="12" r="4" fill="currentColor" fill-opacity="0.28"/>
+                                    <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+                                </svg>
+                            </div>
+                        </div>
+                        <h3 class="wish-card-title">Nhật</h3>
+                        <p>Chúc cậu tuổi mới thật nhiều sức khỏe, đạt được những dự định của cậu đã đặt ra và mong cậu không buồn vì những điều không đáng!</p>
+                    </div>
+
+                    <div class="wish-card theme-violet" style="--card-delay: 0.45s">
+                        <div class="wish-card-top">
+                            <div class="wish-card-badge" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M12 3l1.9 5.8h6.1l-4.9 3.6 1.9 5.8-5-3.6-5 3.6 1.9-5.8-4.9-3.6h6.1z" fill="currentColor" fill-opacity="0.24"/>
+                                </svg>
+                            </div>
+                        </div>
+                        <h3 class="wish-card-title">Vui</h3>
+                        <p>Cảm ơn cậu, cảm ơn vì món quà và những lời nói của cậu đã giúp tớ tích cực hơn trong khoảng thời gian ôn thi ấy. 
+                            Dù sau này có không còn nói chuyện tớ cũng không quên cậu đâu hehe! <p>
+                    </div>
+
+                    <div class="wish-card theme-peach" style="--card-delay: 0.6s">
+                        <div class="wish-card-top">
+                            <div class="wish-card-badge" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M12 14c-4.2 0-7-2.7-7.5-7.2C9 6.3 12 9.1 12 14zM12 11c0-4.1 2.7-6.7 6.8-7C19 8.3 16.7 11 12 11z" fill="currentColor" fill-opacity="0.22"/>
+                                    <path d="M12 21V10m0 4-3.7-4.2M12 11l3.5-4"/>
+                                </svg>
+                            </div>
+                        </div>
+                        <h3 class="wish-card-title">Vẻ</h3>
+                        <p>Chúc cậu mãi xinh đẹp, tự tin, làm những điều cậu thích và luôn trân trọng, yêu thương bản thân mình! 💗</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Birthday Cake Animation -->
+            <div class="cake-section" id="cakeSection">
+                <h2 class="section-title">
+                    <span>🎂</span> Thổi Nến Nào! <span>🎂</span>
+                </h2>
+                <div class="cake-container" onclick="blowCandles()">
+                    <div class="cake-glow" id="cakeGlow"></div>
+                    <div class="cake">
+                        <div class="candles" id="candles">
+                            <div class="candle"><div class="wick"></div><div class="flame"></div><div class="smoke"></div></div>
+                            <div class="candle"><div class="wick"></div><div class="flame"></div><div class="smoke"></div></div>
+                            <div class="candle"><div class="wick"></div><div class="flame"></div><div class="smoke"></div></div>
+                            <div class="candle"><div class="wick"></div><div class="flame"></div><div class="smoke"></div></div>
+                            <div class="candle"><div class="wick"></div><div class="flame"></div><div class="smoke"></div></div>
+                        </div>
+
+                        <div class="cake-berries">
+                            <span class="berry b1"></span>
+                            <span class="berry b2"></span>
+                            <span class="berry b3"></span>
+                            <span class="berry b4"></span>
+                        </div>
+
+                        <div class="cake-tier cake-top">
+                            <div class="icing-drips drips-top">
+                                <span></span><span></span><span></span><span></span><span></span><span></span>
+                            </div>
+                            <div class="piping-row piping-top"></div>
+                        </div>
+
+                        <div class="cake-tier cake-middle">
+                            <div class="icing-drips drips-middle">
+                                <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+                            </div>
+                            <div class="sprinkles">
+                                <i class="s1"></i><i class="s2"></i><i class="s3"></i><i class="s4"></i>
+                                <i class="s5"></i><i class="s6"></i><i class="s7"></i><i class="s8"></i>
+                            </div>
+                            <div class="cake-ribbon">Happy Birthday</div>
+                            <div class="piping-row piping-middle"></div>
+                        </div>
+
+                        <div class="cake-tier cake-bottom">
+                            <div class="icing-drips drips-bottom">
+                                <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+                            </div>
+                            <div class="piping-row piping-bottom"></div>
+                        </div>
+
+                        <div class="cake-stand">
+                            <div class="cake-plate"></div>
+                            <div class="cake-stand-stem"></div>
+                            <div class="cake-stand-base"></div>
+                        </div>
+                    </div>
+                    <p class="cake-hint" id="cakeHint">✨ Ước đi rồi nhấn vào bánh để thổi nến nhaaaa! ✨</p>
+                    <p class="cake-wish" id="cakeWish" style="display:none">🎉 Điều ước của Thu Trang chắc chắn sẽ thành hiện thực! 🎉</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer-section">
+            <div class="footer-content">
+                <p class="footer-text">
+                    🎂 Chúc Mừng Sinh Nhật Thu Trang 🎂
+                </p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Audio -->
+    <audio id="bgMusic" loop>
+        <source src="ms/hpbd.MP3" type="audio/mpeg">
+    </audio>
+
+    <!-- Confetti Canvas -->
+    <canvas id="confetti"></canvas>
+
+    <script>
+        // ============ PARTICLES BACKGROUND ============
+        const particleCanvas = document.getElementById('particles');
+        const pCtx = particleCanvas.getContext('2d');
+        let particlesArray = [];
+
+        function resizeParticleCanvas() {
+            particleCanvas.width = window.innerWidth;
+            particleCanvas.height = window.innerHeight;
+        }
+        resizeParticleCanvas();
+        window.addEventListener('resize', resizeParticleCanvas);
+
+        class Particle {
+            constructor() {
+                this.x = Math.random() * particleCanvas.width;
+                this.y = Math.random() * particleCanvas.height;
+                this.size = Math.random() * 1.7 + 0.5;
+                this.speedX = Math.random() * 0.24 - 0.12;
+                this.speedY = Math.random() * 0.22 - 0.1;
+                this.baseOpacity = Math.random() * 0.28 + 0.12;
+                this.phase = Math.random() * Math.PI * 2;
+                this.hue = Math.random() < 0.75
+                    ? Math.random() * 45 + 325
+                    : Math.random() * 40 + 35;
+            }
+            update() {
+                this.x += this.speedX;
+                this.y += this.speedY;
+                this.phase += 0.025;
+                this.opacity = this.baseOpacity * (0.55 + Math.sin(this.phase) * 0.45);
+                if (this.x > particleCanvas.width) this.x = 0;
+                if (this.x < 0) this.x = particleCanvas.width;
+                if (this.y > particleCanvas.height) this.y = 0;
+                if (this.y < 0) this.y = particleCanvas.height;
+            }
+            draw() {
+                pCtx.fillStyle = `hsla(${this.hue}, 95%, 84%, ${this.opacity})`;
+                pCtx.shadowColor = `hsla(${this.hue}, 100%, 78%, ${this.opacity})`;
+                pCtx.shadowBlur = this.size * 5;
+                pCtx.beginPath();
+                pCtx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                pCtx.fill();
+            }
+        }
+
+        function initParticles() {
+            particlesArray = [];
+            for (let i = 0; i < 80; i++) {
+                particlesArray.push(new Particle());
+            }
+        }
+        initParticles();
+
+        function animateParticles() {
+            pCtx.clearRect(0, 0, particleCanvas.width, particleCanvas.height);
+            particlesArray.forEach(p => { p.update(); p.draw(); });
+            if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                requestAnimationFrame(animateParticles);
+            }
+        }
+        animateParticles();
+
+        // ============ FLOATING HEARTS ============
+        function createHeart() {
+            const container = document.getElementById('hearts-container');
+            const heart = document.createElement('div');
+            heart.classList.add('floating-heart');
+            heart.innerHTML = ['❤️', '💕', '💖', '💗', '💝', '🩷', '🩵'][Math.floor(Math.random() * 7)];
+            heart.style.left = Math.random() * 100 + '%';
+            heart.style.animationDuration = (Math.random() * 4 + 8) + 's';
+            heart.style.fontSize = (Math.random() * 8 + 10) + 'px';
+            heart.style.opacity = Math.random() * 0.3 + 0.2;
+            container.appendChild(heart);
+            setTimeout(() => heart.remove(), 13000);
+        }
+        setInterval(createHeart, 1600);
+
+        // ============ TYPEWRITER EFFECT ============
+        const wishMessage = `Nhân ngày sinh nhật thật đặc biệt của cậu, tớ muốn gửi đến cậu những lời chúc chân thành của tớ.
+
+Tớ không có quà gì để tặng cậu cả, tớ cũng chỉ có và lời chúc giành cho cậu thui...
+
+Chúc cậu bước sang tuổi mới, luôn bình an, rạng rỡ và thật nhiều niềm vui. Mong mọi ước mơ cậu ấp ủ sẽ thành hiện thực và mỗi con đường cậu bước đi đều ngập tràn sự may mắn và những người tốt với cậu.
+
+Hãy luôn khỏe mạnh, tự tin và giữ mãi tinh thần vui vẻ nhé. À mà mong cậu sang tuổi mới cố gắng học hơn chút nữa vì ngành cậu cũng khó hơn, nhưng đừng thức muộn quá rồi dậy muộn để bỏ bữa sáng nhớ. Tớ sẽ luôn ở đây, trân trọng và đồng hành cùng cậu! 🌸
+
+Chúc mừng sinh nhật thật vui vẻ và trọn vẹn - Its All Good! 🎉🎂💕`;
+
+        let charIndex = 0;
+        let isTyping = false;
+        let typingTimer = null;
+
+        function escapeAndFormat(text) {
+            return text.replace(/\n/g, '<br>');
+        }
+
+        function typeWriter() {
+            if (!isTyping) return;
+            const wishText = document.getElementById('wishText');
+            const wishBody = document.getElementById('wishBody');
+
+            if (charIndex < wishMessage.length) {
+                charIndex++;
+                wishText.innerHTML = escapeAndFormat(wishMessage.slice(0, charIndex)) + '<span class="typing-cursor">|</span>';
+                wishBody.scrollTop = wishBody.scrollHeight;
+                typingTimer = setTimeout(typeWriter, 26);
+            } else {
+                finishTyping();
+            }
+        }
+
+        function finishTyping() {
+            clearTimeout(typingTimer);
+            isTyping = false;
+            charIndex = wishMessage.length;
+            const wishText = document.getElementById('wishText');
+            wishText.innerHTML = escapeAndFormat(wishMessage);
+        }
+
+        function startTypingIfNeeded() {
+            if (!isTyping && charIndex < wishMessage.length) {
+                isTyping = true;
+                typeWriter();
+            }
+        }
+
+        // ============ OPEN CARD & FLIP ============
+        let cardOpened = false;
+
+        function flipToLetter() {
+            const card = document.getElementById('greetingCard');
+            if (card.classList.contains('opening') || card.classList.contains('flipped')) return;
+
+            card.classList.add('opening');
+            setTimeout(() => {
+                card.classList.remove('opening');
+                card.classList.add('flipped');
+                if (!cardOpened) {
+                    cardOpened = true;
+                    setTimeout(startTypingIfNeeded, 650);
+                } else {
+                    startTypingIfNeeded();
+                }
+            }, 480);
+        }
+
+        function flipToEnvelope(event) {
+            if (event) event.stopPropagation();
+            const card = document.getElementById('greetingCard');
+            card.classList.remove('flipped', 'opening');
+        }
+
+        document.querySelector('.card-front').addEventListener('keydown', event => {
+            if (event.key === 'Enter' || event.key === ' ') {
+                event.preventDefault();
+                flipToLetter();
+            }
+        });
+
+        function openCard() {
+            const cardSection = document.getElementById('cardSection');
+            cardSection.style.display = 'block';
+            cardSection.scrollIntoView({ behavior: 'smooth' });
+
+            // Play music
+            const music = document.getElementById('bgMusic');
+            music.play().catch(() => {});
+
+            // Trigger confetti
+            setTimeout(launchConfetti, 500);
+        }
+
+        // ============ BLOW CANDLES ============
+        let candlesBlown = false;
+        function blowCandles() {
+            if (candlesBlown) return;
+            candlesBlown = true;
+            const flames = document.querySelectorAll('.flame');
+            const smokes = document.querySelectorAll('.smoke');
+            const cakeGlow = document.getElementById('cakeGlow');
+            flames.forEach((flame, i) => {
+                setTimeout(() => {
+                    flame.classList.add('blown');
+                    if (smokes[i]) smokes[i].classList.add('rising');
+                }, i * 180);
+            });
+            if (cakeGlow) {
+                setTimeout(() => cakeGlow.classList.add('dimmed'), 600);
+            }
+            document.getElementById('cakeHint').style.display = 'none';
+            setTimeout(() => {
+                document.getElementById('cakeWish').style.display = 'block';
+                launchConfetti();
+            }, 1100);
+        }
+
+        // ============ CONFETTI ============
+        const confettiCanvas = document.getElementById('confetti');
+        const cCtx = confettiCanvas.getContext('2d');
+        let confettiPieces = [];
+        let confettiActive = false;
+
+        function resizeConfettiCanvas() {
+            confettiCanvas.width = window.innerWidth;
+            confettiCanvas.height = window.innerHeight;
+        }
+        resizeConfettiCanvas();
+        window.addEventListener('resize', resizeConfettiCanvas);
+
+        class ConfettiPiece {
+            constructor() {
+                this.x = Math.random() * confettiCanvas.width;
+                this.y = -20;
+                this.size = Math.random() * 8 + 4;
+                this.speedY = Math.random() * 3 + 2;
+                this.speedX = Math.random() * 4 - 2;
+                this.rotation = Math.random() * 360;
+                this.rotationSpeed = Math.random() * 10 - 5;
+                this.color = `hsl(${Math.random() * 360}, 90%, 60%)`;
+                this.shape = Math.random() > 0.5 ? 'rect' : 'circle';
+                this.opacity = 1;
+            }
+            update() {
+                this.y += this.speedY;
+                this.x += this.speedX;
+                this.rotation += this.rotationSpeed;
+                this.opacity -= 0.003;
+            }
+            draw() {
+                cCtx.save();
+                cCtx.translate(this.x, this.y);
+                cCtx.rotate((this.rotation * Math.PI) / 180);
+                cCtx.globalAlpha = Math.max(0, this.opacity);
+                cCtx.fillStyle = this.color;
+                if (this.shape === 'rect') {
+                    cCtx.fillRect(-this.size / 2, -this.size / 2, this.size, this.size * 0.6);
+                } else {
+                    cCtx.beginPath();
+                    cCtx.arc(0, 0, this.size / 2, 0, Math.PI * 2);
+                    cCtx.fill();
+                }
+                cCtx.restore();
+            }
+        }
+
+        function launchConfetti() {
+            for (let i = 0; i < 150; i++) {
+                setTimeout(() => {
+                    confettiPieces.push(new ConfettiPiece());
+                }, i * 20);
+            }
+            if (!confettiActive) {
+                confettiActive = true;
+                animateConfetti();
+            }
+        }
+
+        function animateConfetti() {
+            cCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+            confettiPieces = confettiPieces.filter(p => p.y < confettiCanvas.height + 20 && p.opacity > 0);
+            confettiPieces.forEach(p => { p.update(); p.draw(); });
+            if (confettiPieces.length > 0) {
+                requestAnimationFrame(animateConfetti);
+            } else {
+                confettiActive = false;
+            }
+        }
+
+        // ============ SCROLL REVEAL ============
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('revealed');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.wish-card, .cake-section, .wishes-gallery').forEach(el => {
+            observer.observe(el);
+        });
+
+    </script>
+</body>
+
+</html>
