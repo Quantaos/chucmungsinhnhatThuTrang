@@ -1459,6 +1459,47 @@ body::after {
 @media (max-width: 768px) {
     .greeting-card {
         height: 640px;
+        perspective: none;
+    }
+
+    .card-inner {
+        transform-style: flat;
+        transition: none;
+    }
+
+    .greeting-card.flipped .card-inner {
+        transform: none;
+    }
+
+    .card-front,
+    .card-back {
+        transform: none;
+        backface-visibility: visible;
+        -webkit-backface-visibility: visible;
+        transition: opacity 0.35s ease, visibility 0s;
+    }
+
+    .card-front {
+        opacity: 1;
+        visibility: visible;
+    }
+
+    .card-back {
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+    }
+
+    .greeting-card.flipped .card-front {
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+    }
+
+    .greeting-card.flipped .card-back {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
     }
 
     .letter-paper {
